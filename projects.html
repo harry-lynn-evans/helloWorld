@@ -132,6 +132,16 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
     }
 
+    /* Rock The Goat card: orange logo on the game's sky blue */
+    .card-art.goat { background: linear-gradient(180deg, #8fd3f4 0%, #d4effb 100%); }
+
+    .card .card-art.goat img {
+      width: 42%;
+      aspect-ratio: auto;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
     /* On phones, show one card per row */
     @media (max-width: 700px) {
       .projects { grid-template-columns: 1fr; }
@@ -178,11 +188,13 @@
 
       <!-- Project 3 -->
       <div class="card">
-        <img src="images/project-3.svg" alt="Project Three">
+        <a class="card-art goat" href="rock-the-goat.html">
+          <img src="images/rock-the-goat/logo.png" alt="Rock The Goat logo">
+        </a>
         <div class="card-body">
           <h2>Rock the Goat</h2>
           <p>My goat balancing game</p>
-          <button type="button">Learn more</button>
+          <a class="button" href="rock-the-goat.html">Learn more</a>
         </div>
       </div>
 
