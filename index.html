@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hello World</title>
+  <link rel="stylesheet" href="css/site.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
       background: #fbfbfd;
@@ -16,30 +15,6 @@
       display: flex;
       flex-direction: column;
     }
-
-    nav {
-      position: sticky;
-      top: 0;
-      height: 44px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 36px;
-      background: rgba(251, 251, 253, 0.8);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      font-size: 12px;
-    }
-
-    nav a {
-      color: #1d1d1f;
-      opacity: 0.8;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-
-    nav a:hover { opacity: 1; }
 
     main {
       flex: 1;
@@ -78,7 +53,7 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav class="site-nav">
     <a href="index.html">Home</a>
     <a href="projects.html">Projects</a>
   </nav>

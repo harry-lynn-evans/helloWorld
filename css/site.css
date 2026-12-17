@@ -1,0 +1,69 @@
+/* =========================================================
+   Shared styles for every page on the site.
+   Change something here and it updates everywhere.
+   ========================================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ---------- Top navigation bar ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  background: rgba(251, 251, 253, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.site-nav a {
+  color: #1d1d1f;
+  opacity: 0.8;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a.current { opacity: 1; }
+
+/* The section you're in is shown in bold */
+.site-nav a.current { font-weight: 600; }
+
+/* ---------- App store download buttons ---------- */
+.download {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 26px 11px;
+  border-radius: 14px;
+  line-height: 1.1;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.download small { font-size: 12px; opacity: 0.85; }
+.download strong { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* A row of download buttons */
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

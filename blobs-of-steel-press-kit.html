@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Press Kit – Blobs of Steel</title>
+  <meta name="description" content="Press kit for Blobs of Steel, a 2-button platformer by Galaxy Crunch.">
+  <link rel="icon" href="images/blobs-of-steel/steel-blob.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL@-15..0,300..1000,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/blobs-of-steel.css">
+  <style>
+    .press { padding-top: 64px; padding-bottom: 80px; }
+
+    .press .inner { max-width: 900px; }
+
+    .press h1 {
+      text-align: center;
+      font-size: clamp(36px, 5vw, 48px);
+      margin-bottom: 40px;
+    }
+
+    .press h2 {
+      font-size: 22px;
+      margin-top: 40px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--violet);
+    }
+
+    .press p { margin-top: 12px; font-size: 17px; }
+
+    .press ul { margin-top: 12px; padding-left: 24px; font-size: 17px; }
+    .press li { margin-top: 6px; }
+    .press ul ul { margin-top: 4px; }
+
+    .press a { word-break: break-word; }
+
+    /* Quick facts table */
+    .facts {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 10px 24px;
+      font-size: 17px;
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .facts dt { font-weight: 800; }
+
+    .tagline { font-style: italic; }
+
+    /* Downloadable press assets */
+    .assets {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .asset {
+      background: var(--paper);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asset .thumb {
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+      background: var(--violet);
+    }
+
+    .asset .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .asset .thumb.contain img { object-fit: contain; padding: 12px; }
+
+    .asset .label {
+      padding: 12px 16px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .asset .label a { font-weight: 700; white-space: nowrap; }
+
+    .assets-note { font-size: 15px !important; }
+
+    @media (max-width: 560px) {
+      .facts { grid-template-columns: 1fr; gap: 2px; }
+      .facts dd { margin-bottom: 12px; }
+      .assets { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="projects.html" class="current">Projects</a>
+  </nav>
+
+  <nav class="game-bar">
+    <div class="inner">
+      <a class="title" href="blobs-of-steel.html">Blobs of Steel</a>
+      <a href="blobs-of-steel.html">Overview</a>
+      <a href="blobs-of-steel-press-kit.html" class="current">Press Kit</a>
+    </div>
+  </nav>
+
+  <section class="press">
+    <div class="inner">
+      <h1>Press Kit</h1>
+
+      <!-- ===== Quick facts ===== -->
+      <dl class="facts">
+        <dt>Game title</dt>
+        <dd><em>Blobs of Steel</em></dd>
+
+        <dt>Press kit assets</dt>
+        <dd><a href="https://drive.google.com/drive/folders/1bQu1Rw0W4V4WYP0yLigvM_s2ROvXMPjh?usp=sharing" target="_blank" rel="noopener">Assets (Google Drive)</a></dd>
+
+        <dt>Tagline</dt>
+        <dd>Squish. Smash. Escape</dd>
+
+        <dt>Genre</dt>
+        <dd>Platformer (precision platformer)</dd>
+
+        <dt>Release date</dt>
+        <dd>Out now on iOS and Android (launched on iOS on 11 August 2026)</dd>
+
+        <dt>Price</dt>
+        <dd>Mobile: Free to download. Roughly $1 to unlock all worlds. No ads.</dd>
+
+        <dt>Developer</dt>
+        <dd>Galaxy Crunch</dd>
+
+        <dt>Website</dt>
+        <dd><a href="http://www.galaxycrunchgames.com" target="_blank" rel="noopener">www.galaxycrunchgames.com</a></dd>
+      </dl>
+
+      <!-- ===== Downloadable assets ===== -->
+      <h2>Assets</h2>
+      <div class="assets">
+        <div class="asset">
+          <div class="thumb contain"><img src="images/blobs-of-steel/logo.png" alt="Logo (PNG)" loading="lazy"></div>
+          <div class="label"><span>Logo (PNG)</span><a href="images/blobs-of-steel/logo-large.png" download>Download</a></div>
+        </div>
+        <div class="asset">
+          <div class="thumb"><img src="images/blobs-of-steel/banner.jpg" alt="Key art" loading="lazy"></div>
+          <div class="label"><span>Key art</span><a href="images/blobs-of-steel/banner.jpg" download>Download</a></div>
+        </div>
+        <div class="asset">
+          <div class="thumb"><img src="images/blobs-of-steel/screenshot-1.jpg" alt="Screenshot: World 1" loading="lazy"></div>
+          <div class="label"><span>Screenshot: World 1</span><a href="images/blobs-of-steel/screenshot-1.jpg" download>Download</a></div>
+        </div>
+        <div class="asset">
+          <div class="thumb"><img src="images/blobs-of-steel/screenshot-2.jpg" alt="Screenshot: World 2" loading="lazy"></div>
+          <div class="label"><span>Screenshot: World 2</span><a href="images/blobs-of-steel/screenshot-2.jpg" download>Download</a></div>
+        </div>
+        <div class="asset">
+          <div class="thumb"><img src="images/blobs-of-steel/screenshot-3.jpg" alt="Screenshot: World 3" loading="lazy"></div>
+          <div class="label"><span>Screenshot: World 3</span><a href="images/blobs-of-steel/screenshot-3.jpg" download>Download</a></div>
+        </div>
+        <div class="asset">
+          <div class="thumb"><img src="images/blobs-of-steel/screenshot-4.jpg" alt="Screenshot: World 4" loading="lazy"></div>
+          <div class="label"><span>Screenshot: World 4</span><a href="images/blobs-of-steel/screenshot-4.jpg" download>Download</a></div>
+        </div>
+      </div>
+      <p class="assets-note">Need full-resolution files? Everything is in the <a href="https://drive.google.com/drive/folders/1bQu1Rw0W4V4WYP0yLigvM_s2ROvXMPjh?usp=sharing" target="_blank" rel="noopener">press kit folder on Google Drive</a>.</p>
+
+      <!-- ===== Descriptions ===== -->
+      <h2>Medium description</h2>
+      <p class="tagline">Blobs of Steel is a 2-button platformer about switching to and from steel at the perfect moment to escape the malicious junkyard.</p>
+
+      <h2>Long description</h2>
+      <p>You squish, slide and smash past 10 Junk Lords, as blob or steel to overcome each world’s obstacles. Test your metal in this “pat-your-head-and-rub-your-tummy” platformer, and find your friends across the junkyard.</p>
+      <p>Developer, Galaxy Crunch, says that “Colossus from X-men, who can turn his skin to metal, has a massively untapped game mechanic” and with Blobs of Steel asks “What if you could turn Mario’s metal mode on &amp; off?”. They found this single game mechanic has surprising depth and complexity, despite its simplicity.</p>
+      <p>Inspired by early web and mobile game classics, Blobs of Steel has the simplicity of Geometry Dash, with the mechanical variety of Celeste, and player-first progression like Cut The Rope.</p>
+      <p>Blobs of Steel is out now on iOS and Android. Follow Galaxy Crunch on TikTok and Instagram.</p>
+
+      <!-- ===== Key features ===== -->
+      <h2>Key features</h2>
+      <ul>
+        <li><strong>Devilishly simple:</strong> two buttons, one adventure</li>
+        <li><strong>100+ levels</strong>, across 11 junkyard worlds</li>
+        <li><strong>Easy to learn, hard to master:</strong> a campaign for casual players, with extra challenges for pros</li>
+        <li><strong>Story:</strong> journey through the junkyard and reunite with your pals in pinball paradise</li>
+        <li><strong>Hand crafted worlds</strong> by Somerset Prew</li>
+        <li><strong>Original UK garage inspired soundtrack</strong> by Celia Archer</li>
+        <li><strong>Challenge coins</strong> on each level, to test your metal</li>
+        <li><strong>Disco mode</strong> for a faster, tougher and groovier play style</li>
+        <li><strong>Pay to play:</strong> the first 3 worlds are free, then pay to unlock the whole game</li>
+        <li><strong>Single player</strong></li>
+        <li><strong>5+ hours gameplay</strong></li>
+        <li><strong>No Ads.</strong> Pay to unlock all Worlds</li>
+        <li><strong>Offline gameplay.</strong> No internet required.</li>
+      </ul>
+
+      <!-- ===== Platforms ===== -->
+      <h2>Platforms</h2>
+      <ul>
+        <li><strong>iOS</strong>
+          <ul><li><strong>Apple App Store:</strong> <a href="https://apps.apple.com/app/6702014618" target="_blank" rel="noopener">https://apps.apple.com/app/6702014618</a></li></ul>
+        </li>
+        <li><strong>Android</strong>
+          <ul><li><strong>Google Play:</strong> <a href="https://play.google.com/store/apps/details?id=com.DefaultCompany.BlobsOfSteel" target="_blank" rel="noopener">https://play.google.com/store/apps/details?id=com.DefaultCompany.BlobsOfSteel</a></li></ul>
+        </li>
+      </ul>
+
+      <!-- ===== Media ===== -->
+      <h2>Videos</h2>
+      <ul>
+        <li><a href="https://youtu.be/nc1Z0CKq3cU" target="_blank" rel="noopener">Launch trailer</a></li>
+        <li><a href="https://drive.google.com/file/d/1i5y4J3roYUTuGEaOvlsTWfSo1LugSuRZ/view?usp=sharing" target="_blank" rel="noopener">Gameplay footage</a></li>
+      </ul>
+
+      <h2>Screenshots</h2>
+      <ul>
+        <li><a href="https://drive.google.com/drive/folders/1oR2SlrM-5udq0gjeTNVA25dZ57s3wVmq?usp=drive_link" target="_blank" rel="noopener">Game screenshots</a></li>
+      </ul>
+
+      <h2>Logos</h2>
+      <ul>
+        <li><a href="https://drive.google.com/drive/folders/1th65779_8f4Pc-5qJ9ymaFJnVJ9lQMKE?usp=sharing" target="_blank" rel="noopener">Game &amp; Developer Logos</a></li>
+      </ul>
+
+      <!-- ===== Developer ===== -->
+      <h2>Developer</h2>
+      <p><strong>Galaxy Crunch.</strong> We make player-first games with catchy mechanics and tasty art.</p>
+
+      <h2>Credits</h2>
+      <ul>
+        <li><strong>Game Design, Programming &amp; UI:</strong> Harry Lynn-Evans</li>
+        <li><strong>Artwork:</strong> Somerset Prew</li>
+        <li><strong>Music:</strong> Celia Archer</li>
+        <li><strong>Engine used:</strong> Unity</li>
+      </ul>
+
+      <h2>Contact info</h2>
+      <p>Harry Lynn-Evans<br><a href="mailto:harrylynnevans@gmail.com">harrylynnevans@gmail.com</a></p>
+
+      <h2>Social links</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/galaxycrunchgames/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@galaxycrunchgames" target="_blank" rel="noopener">Tik Tok</a></li>
+        <li><a href="https://www.youtube.com/@galaxycrunchgames" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <div>
+        <h2>Galaxy Crunch</h2>
+        <p>Games that are actually really niceness.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/galaxycrunchgames/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@galaxycrunchgames" target="_blank" rel="noopener">Tik Tok</a>
+        </div>
+      </div>
+      <div class="links"><a href="blobs-of-steel-press-kit.html">Press Kit</a></div>
+      <p class="copyright">© 2026 Galaxy Crunch</p>
+    </div>
+  </footer>
+</body>
+</html>

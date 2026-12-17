@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects</title>
+  <link rel="stylesheet" href="css/site.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
       background: #fbfbfd;
@@ -18,34 +17,6 @@
     }
 
     /* ---------- Top navigation bar (same as home page) ---------- */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      height: 44px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 36px;
-      background: rgba(251, 251, 253, 0.8);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      font-size: 12px;
-    }
-
-    nav a {
-      color: #1d1d1f;
-      opacity: 0.8;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-
-    nav a:hover,
-    nav a.current { opacity: 1; }
-
-    nav a.current { font-weight: 600; }
-
     /* ---------- Page content ---------- */
     main {
       flex: 1;
@@ -173,7 +144,7 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav class="site-nav">
     <a href="index.html">Home</a>
     <a href="projects.html" class="current">Projects</a>
   </nav>
@@ -185,11 +156,11 @@
 
       <!-- Project 1 -->
       <div class="card">
-        <img src="images/project-1.png" alt="Project One">
+        <a href="blobs-of-steel.html"><img src="images/project-1.png" alt="Blobs of Steel logo"></a>
         <div class="card-body">
           <h2>Blobs of Steel</h2>
           <p>My 2-button platformer about switching to and from steel at the perfect moment.</p>
-          <button type="button">Learn more</button>
+          <a class="button" href="blobs-of-steel.html">Learn more</a>
         </div>
       </div>
 
@@ -200,7 +171,7 @@
         </a>
         <div class="card-body">
           <h2>GiftWrapp</h2>
-          <p>My gift tracking tracking & reminder app </p>
+          <p>My gift tracking & reminder app </p>
           <a class="button" href="giftwrapp.html">Learn more</a>
         </div>
       </div>

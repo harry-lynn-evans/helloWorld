@@ -6,6 +6,7 @@
   <title>GiftWrapp – Gift tracker &amp; reminders</title>
   <meta name="description" content="GiftWrapp helps you collect gift ideas, match them to friends' birthdays and get reminded in time. Free on iPhone.">
   <link rel="icon" href="images/giftwrapp/icon-512.png">
+  <link rel="stylesheet" href="css/site.css">
   <style>
     /* ---------- Colours taken from the GiftWrapp app ---------- */
     :root {
@@ -18,8 +19,6 @@
       --mist: #effbf8;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       color: var(--navy);
@@ -28,56 +27,6 @@
     }
 
     /* ---------- Top navigation bar (same as the rest of the site) ---------- */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      height: 44px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 36px;
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      font-size: 12px;
-    }
-
-    nav a {
-      color: #1d1d1f;
-      opacity: 0.8;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-
-    nav a:hover { opacity: 1; }
-
-    /* ---------- Download button ---------- */
-    .download {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      background: #000;
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 26px 11px;
-      border-radius: 14px;
-      line-height: 1.1;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-    }
-
-    .download:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-    }
-
-    .download small { font-size: 12px; opacity: 0.85; }
-    .download strong { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-
     /* ---------- Hero ---------- */
     .hero {
       background: #1accb4; /* exactly the teal behind the hero image */
@@ -295,9 +244,9 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav class="site-nav">
     <a href="index.html">Home</a>
-    <a href="projects.html">Projects</a>
+    <a href="projects.html" class="current">Projects</a>
   </nav>
 
   <!-- ===== Hero ===== -->
