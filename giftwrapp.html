@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GiftWrapp – Gift tracker &amp; reminders</title>
+  <meta name="description" content="GiftWrapp helps you collect gift ideas, match them to friends' birthdays and get reminded in time. Free on iPhone.">
+  <link rel="icon" href="images/giftwrapp/icon-512.png">
+  <style>
+    /* ---------- Colours taken from the GiftWrapp app ---------- */
+    :root {
+      --teal: #1dcfb4;
+      --teal-light: #5fd9c4;
+      --teal-bright: #1de9cb;
+      --navy: #2b2d4e;
+      --grey: #6e6e80;
+      --paper: #ffffff;
+      --mist: #effbf8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--navy);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Top navigation bar (same as the rest of the site) ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 44px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 36px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    nav a {
+      color: #1d1d1f;
+      opacity: 0.8;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover { opacity: 1; }
+
+    /* ---------- Download button ---------- */
+    .download {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 26px 11px;
+      border-radius: 14px;
+      line-height: 1.1;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .download small { font-size: 12px; opacity: 0.85; }
+    .download strong { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: #1accb4; /* exactly the teal behind the hero image */
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 80px 24px 0;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text { padding-bottom: 80px; animation: fadeUp 1s ease-out both; }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      font-size: clamp(44px, 7vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+    }
+
+    .hero .lead {
+      margin-top: 16px;
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 500;
+      line-height: 1.35;
+      max-width: 30ch;
+    }
+
+    .hero .cta { margin-top: 32px; }
+
+    .hero .meta {
+      margin-top: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    /* Hero picture: its teal background matches the hero colour, so it blends in */
+    .hero-image {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      justify-self: center;
+      animation: fadeUp 1s ease-out 0.2s both;
+    }
+
+    /* ---------- Benefits ---------- */
+    section { padding: 100px 24px; }
+
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      text-align: center;
+      margin: 16px auto 0;
+      font-size: 20px;
+      color: var(--grey);
+      max-width: 40ch;
+      line-height: 1.4;
+    }
+
+    .benefits {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .benefit {
+      background: var(--mist);
+      border-radius: 22px;
+      padding: 32px 28px;
+    }
+
+    .benefit .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--teal);
+      display: grid;
+      place-items: center;
+    }
+
+    .benefit .icon svg { width: 28px; height: 28px; }
+
+    .benefit h3 {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .benefit p {
+      margin-top: 8px;
+      font-size: 17px;
+      color: var(--grey);
+      line-height: 1.45;
+    }
+
+    /* The "and more" tile spans the full width */
+    .benefit.more {
+      grid-column: span 3;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 28px;
+    }
+
+    .benefit.more h3 { margin: 0; flex-basis: 100%; }
+
+    .benefit.more span {
+      font-size: 17px;
+      opacity: 0.9;
+    }
+
+    .benefit.more span::before {
+      content: "✓";
+      color: var(--teal-bright);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    /* ---------- Screenshot gallery ---------- */
+    .gallery-section { background: var(--mist); }
+
+    .gallery {
+      margin-top: 50px;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 16px;
+    }
+
+    .gallery img {
+      flex: 0 0 auto;
+      width: 240px;
+      border-radius: 22px;
+      scroll-snap-align: center;
+      box-shadow: 0 8px 24px rgba(43, 45, 78, 0.12);
+    }
+
+    /* ---------- Final call to action ---------- */
+    .final {
+      background: linear-gradient(160deg, var(--teal-light) 0%, var(--teal) 100%);
+      color: #fff;
+      text-align: center;
+    }
+
+    .final .app-icon { width: 80px; height: 80px; border-radius: 18px; }
+
+    .final h2 {
+      margin-top: 24px;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .final p {
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .final .cta { margin-top: 32px; }
+
+    .final .small {
+      margin-top: 16px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    /* ---------- Smaller screens ---------- */
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; padding-top: 60px; }
+      .hero-text { padding-bottom: 0; }
+      .hero .lead { margin-left: auto; margin-right: auto; }
+      .hero-image { max-width: 340px; margin: 0 auto; }
+      .benefits { grid-template-columns: 1fr 1fr; }
+      .benefit.more { grid-column: span 2; }
+    }
+
+    @media (max-width: 560px) {
+      .benefits { grid-template-columns: 1fr; }
+      .benefit.more { grid-column: span 1; }
+      section { padding: 72px 20px; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <img class="app-icon" src="images/giftwrapp/icon-512.png" alt="GiftWrapp app icon">
+        <h1>GiftWrapp</h1>
+        <p class="lead">Never be stuck for a gift again. Save ideas, match them to friends and get reminded before every birthday.</p>
+        <div class="cta">
+          <a class="download" href="https://apps.apple.com/app/giftwrapp/id1467521256" target="_blank" rel="noopener">
+            <small>Download on the</small>
+            <strong>App Store</strong>
+          </a>
+        </div>
+        <p class="meta">★ 4.9 rating &nbsp;·&nbsp; Free &nbsp;·&nbsp; iPhone</p>
+      </div>
+      <img class="hero-image" src="images/giftwrapp/website-hero.jpg" alt="GiftWrapp on iPhone, showing a list of saved gift ideas">
+
+    </div>
+  </header>
+
+  <!-- ===== Benefits ===== -->
+  <section>
+    <div class="section-inner">
+      <h2 class="section-title">The thoughtful way to give.</h2>
+      <p class="section-sub">Everything you need to find the right gift, for the right person, at the right time.</p>
+
+      <div class="benefits">
+        <div class="benefit">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3>Save ideas</h3>
+          <p>Note inspiration the moment it strikes. Make a note today so you won't forget tomorrow.</p>
+        </div>
+
+        <div class="benefit">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <h3>Discover gifts</h3>
+          <p>Stuck for ideas? Browse a curated collection of over 200 gifts, from foodie treats to personalised presents.</p>
+        </div>
+
+        <div class="benefit">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/></svg>
+          </div>
+          <h3>Match to friends</h3>
+          <p>Link a gift to one friend or several, so the perfect idea is waiting when their birthday comes round.</p>
+        </div>
+
+        <div class="benefit">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          </div>
+          <h3>Get reminded</h3>
+          <p>Birthday reminders arrive 2 and 4 weeks ahead, giving you time to order, wrap and post.</p>
+        </div>
+
+        <div class="benefit">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+          </div>
+          <h3>Track given gifts</h3>
+          <p>Mark gifts as given to build up a gifting history, so you never give the same present twice.</p>
+        </div>
+
+        <!-- <div class="benefit">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
+          </div>
+          <h3>Give together</h3>
+          <p>Buying as a group? Share a friend's matched gift list so everyone's on the same page.</p>
+        </div> -->
+
+        <div class="benefit more">
+          <h3>And there's more</h3>
+          <span>Import birthdays from your calendar</span>
+          <span>Notes on friends' interests</span>
+          <span>Search friends and gifts</span>
+          <span>Choose your reminder time</span>
+          <span>Saved safely to the cloud</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Screenshots ===== -->
+  <section class="gallery-section">
+    <div class="section-inner">
+      <h2 class="section-title">Take a look inside.</h2>
+      <div class="gallery">
+        <img src="images/giftwrapp/screen-3.jpg" alt="Birthday reminder notification on the lock screen">
+        <img src="images/giftwrapp/screen-4.jpg" alt="Gift inspiration categories">
+        <img src="images/giftwrapp/screen-5.jpg" alt="Saving your own gift idea">
+        <img src="images/giftwrapp/screen-6.jpg" alt="Upcoming birthdays matched with gifts">
+        <img src="images/giftwrapp/screen-7.jpg" alt="Tracking matched and given gifts">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Final call to action ===== -->
+  <section class="final">
+    <img class="app-icon" src="images/giftwrapp/icon-512.png" alt="GiftWrapp app icon">
+    <h2>Start your gift list today.</h2>
+    <p>Free to download on iPhone.</p>
+    <div class="cta">
+      <a class="download" href="https://apps.apple.com/app/giftwrapp/id1467521256" target="_blank" rel="noopener">
+        <small>Download on the</small>
+        <strong>App Store</strong>
+      </a>
+    </div>
+    <p class="small">Requires iOS 12 or later.</p>
+  </section>
+</body>
+</html>
