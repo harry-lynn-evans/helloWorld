@@ -32,6 +32,46 @@
       animation: fadeUp 1s ease-out both;
     }
 
+    /* Photo next to the heading */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .photo {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      animation: fadeUp 1s ease-out both;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.12s ease, transform 0.25s ease;
+    }
+
+    /* Easter egg: the surprised photo sits on top, hidden until you hover or tap */
+    .photo .surprised { opacity: 0; transform: scale(1); }
+
+    @media (hover: hover) {
+      .photo:hover .surprised { opacity: 1; transform: scale(1.08); }
+    }
+
+    .photo.is-surprised .surprised { opacity: 1; transform: scale(1.08); }
+
     .intro {
       margin-top: 24px;
       font-size: clamp(22px, 3vw, 28px);
@@ -111,6 +151,8 @@
 
     @media (max-width: 640px) {
       .facts { grid-template-columns: 1fr; }
+      .header { gap: 18px; }
+      .photo { width: 84px; height: 84px; }
     }
 
     @keyframes fadeUp {
@@ -127,12 +169,17 @@
   </nav>
 
   <main>
-    <h1>About me.</h1>
-    <p class="intro">Hey there! I’m Harry, a London-based product manager, who manages to manage products productively.</p>
-    
+    <div class="header">
+      <div class="photo" id="photo">
+        <img src="images/harry.jpg" alt="Harry Lynn-Evans">
+        <img class="surprised" src="images/harry-surprised.jpg" alt="" aria-hidden="true">
+      </div>
+      <h1>About me.</h1>
+    </div>
+    <p class="intro">Hey there! I’m Harry, a London-based product manager. I strive to understand how people behave, so my teams can ship products customers love.</p>
 
     <div class="fade">
-      <p>I work on complex solutions, with a focus on user experience: turning tricky problems into products that feel simple to use.</p>
+      <p>I work on complex solutions, with a focus on user experience.</p>
       <p>Over the past 10+ years I’ve worked with start-ups, scale-ups and large enterprises, and taken many products from zero to one.</p>
 
       <div class="facts">
@@ -141,8 +188,11 @@
         <div class="fact"><strong>Every size</strong><span>start-ups, scale-ups and large enterprises</span></div>
       </div>
 
+      <h2>How I work</h2>
+      <p>My approach is influenced by my psychology education, refined through game design principles, and developed through years of B2B SaaS. I lead and coach product managers, and love helping product teams develop brilliant solutions that make a difference at scale.</p>
+
       <h2>What I care about</h2>
-      <p>I’m interested in climate tech, and in building products that leave the world better than we found it.</p>
+      <p>I’m passionate about climate tech, and building products that leave the world better than we found it. Right now I lead product teams building one of the world’s largest virtual power plants, helping homes use their EVs, batteries and heat pumps to support a cleaner grid.</p>
 
       <h2>Outside of work</h2>
       <p>I like to make things. I taught myself to code (pre AI) to build my own app and games, from a gift-planning app to a goat who was born to balance.</p>
@@ -153,5 +203,18 @@
       </div>
     </div>
   </main>
+
+  <script>
+    // Easter egg for touchscreens: tapping the photo shows the surprised face
+    // for a moment. (With a mouse, hovering does this using CSS alone.)
+    const photo = document.getElementById('photo');
+    let timer;
+    photo.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      photo.classList.add('is-surprised');
+      clearTimeout(timer);
+      timer = setTimeout(() => photo.classList.remove('is-surprised'), 1500);
+    });
+  </script>
 </body>
 </html>
