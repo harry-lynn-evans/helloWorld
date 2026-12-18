@@ -60,18 +60,123 @@
       border: 0;
     }
 
-    /* ---------- Screenshots ---------- */
-    .screens {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+    /* ---------- Shared section headings ---------- */
+    .section-title { text-align: center; font-size: clamp(32px, 5vw, 48px); }
+
+    .section-sub {
+      margin: 12px auto 0;
+      max-width: 46ch;
+      text-align: center;
+      font-size: 19px;
     }
 
-    .screens img { width: 100%; border-radius: 4px; }
+    /* ---------- Rating badge ---------- */
+    .rating {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .rating .stars { color: #f5a623; letter-spacing: 1px; margin-right: 6px; }
+
+    /* ---------- Quick numbers ---------- */
+    .numbers {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .number {
+      background: var(--ink);
+      color: var(--lilac);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 17px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .number strong { color: #fff; font-weight: 900; margin-right: 6px; }
+
+    /* ---------- Features: Play Store screenshots with a short note ---------- */
+    .features {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .feature {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+
+    .feature img {
+      width: 100%;
+      aspect-ratio: 1600 / 739;
+      object-fit: cover;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .feature p { padding: 16px 20px 18px; font-size: 16px; }
+
+    /* ---------- Reviews ---------- */
+    .quotes {
+      margin-top: 44px;
+      columns: 3 300px;
+      column-gap: 20px;
+    }
+
+    blockquote {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 22px 24px;
+    }
+
+    blockquote .stars { color: #f5a623; font-size: 18px; letter-spacing: 2px; }
+    blockquote strong { display: block; margin-top: 6px; font-size: 19px; font-weight: 900; font-variation-settings: "CASL" 1; }
+    blockquote p { margin-top: 6px; font-size: 16px; }
+    blockquote cite { display: block; margin-top: 10px; font-style: normal; font-size: 13px; opacity: 0.7; }
+
+    /* ---------- Made by ---------- */
+    .team {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .member {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 24px 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .member .emoji { font-size: 32px; }
+    .member strong { display: block; margin-top: 8px; font-size: 20px; font-weight: 900; font-variation-settings: "CASL" 1; }
+    .member span { display: block; margin-top: 4px; font-size: 15px; }
 
     @media (max-width: 820px) {
       .pitch .inner { grid-template-columns: 1fr; }
-      .screens { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .team { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -105,6 +210,7 @@
         </a>
       </div>
       <p class="note">Out now on iPhone and Android. The first 3 worlds are free.</p>
+      <span class="rating"><span class="stars">★★★★★</span>Rated 5.0 on the App Store and Google Play</span>
     </div>
   </section>
 
@@ -121,13 +227,112 @@
     </div>
   </section>
 
-  <!-- ===== Screenshots ===== -->
+  <!-- ===== Features ===== -->
+  <section>
+    <div class="inner">
+      <h2 class="section-title">Test your metal.</h2>
+      <p class="section-sub">Squish, slide and smash your way out of the malicious junkyard, as blob or steel.</p>
+
+      <div class="numbers">
+        <div class="number"><strong>2</strong>buttons</div>
+        <div class="number"><strong>100+</strong>levels</div>
+        <div class="number"><strong>11</strong>worlds</div>
+        <div class="number"><strong>10</strong>Junk Lords</div>
+        <div class="number"><strong>5+</strong>hours of play</div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-steel-and-blob.jpg" alt="Switch to steel and blob" loading="lazy">
+          <p><strong>Switch to steel and blob.</strong> Squish and bounce as a blob, then turn to steel to smash, sink and survive.</p>
+        </div>
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-two-buttons.jpg" alt="2 buttons, 1 adventure" loading="lazy">
+          <p><strong>Devilishly simple.</strong> Two buttons, one adventure: jump, and switch.</p>
+        </div>
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-levels.jpg" alt="100+ levels" loading="lazy">
+          <p><strong>100+ levels</strong> across 11 hand-crafted junkyard worlds, by Somerset Prew.</p>
+        </div>
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-obstacles.jpg" alt="Over 15 obstacles to master" loading="lazy">
+          <p><strong>Over 15 obstacles to master.</strong> Easy to learn, hard to master, with extra challenges for pros.</p>
+        </div>
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-junk-lords.jpg" alt="10 Junk Lords" loading="lazy">
+          <p><strong>10 Junk Lords</strong> to squish, slide and smash past as you reunite with your pals in pinball paradise.</p>
+        </div>
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-challenge-coins.jpg" alt="Challenge coins" loading="lazy">
+          <p><strong>Challenge coins</strong> on every level, to test your metal.</p>
+        </div>
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-disco-mode.jpg" alt="Disco mode" loading="lazy">
+          <p><strong>Disco mode</strong> for a faster, tougher and groovier play style, with an original UK garage soundtrack by Celia Archer.</p>
+        </div>
+        <div class="feature">
+          <img src="images/blobs-of-steel/feature-try-before-you-buy.jpg" alt="Try before you buy" loading="lazy">
+          <p><strong>Try before you buy.</strong> The first 3 worlds are free. No ads, and it all works offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews ===== -->
   <section class="violet">
-    <div class="inner screens">
-      <img src="images/blobs-of-steel/screenshot-1.jpg" alt="Level 1-1: the steel blob leaping past a purple junkyard">
-      <img src="images/blobs-of-steel/screenshot-2.jpg" alt="Level 2-3: dodging a fiery laser beside a coin">
-      <img src="images/blobs-of-steel/screenshot-3.jpg" alt="Level 3-2: bouncing over green slime in the sewers">
-      <img src="images/blobs-of-steel/screenshot-4.jpg" alt="Level 4-3: rolling along a rail through a pastel junkyard">
+    <div class="inner">
+      <h2 class="section-title">Players can’t put it down.</h2>
+      <p class="section-sub">Rated 5 stars on the App Store and Google Play.</p>
+      <div class="quotes">
+        <blockquote>
+          <div class="stars">★★★★★</div>
+          <strong>So addictive</strong>
+          <p>“Really simple but beautiful game. You start to get good quite quickly, the difficulty progression is perfect which makes it so addictive. Visuals and music are *chef’s kiss*.”</p>
+          <cite>Ros MC, App Store</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars">★★★★★</div>
+          <strong>Tricky in the right way</strong>
+          <p>“Bored of games making it too easy? And others that make you pay to win? This one’s the answer. The right mix of challenge and reward. When you do a level you feel like you’ve earned that artwork.”</p>
+          <cite>Tim Gom, App Store</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars">★★★★★</div>
+          <strong>One more level…</strong>
+          <p>“Fresh concept. Super enjoyable gameplay. Challenging in the right way. Perfect for those commutes on the tube.”</p>
+          <cite>The_real_AJP, App Store</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars">★★★★★</div>
+          <strong>Delightfully frustrating</strong>
+          <p>“Delightfully frustrating and highly addictive simplicity offering a counterintuitive experience. A nostalgic old school feel requiring quick thinking and reactions. An elite offline gaming option with great aesthetics - highly recommend!”</p>
+          <cite>Edward, Google Play</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars">★★★★★</div>
+          <strong>Tricky fun!</strong>
+          <p>“Disco mode is my favourite 🪩”</p>
+          <cite>shad.0, App Store</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars">★★★★★</div>
+          <strong>So addictive</strong>
+          <p>“This game is my new commuter obsession. A simple mechanism, that grows and grows per level. All complimented with some pretty gorgeous graphics and music. I would follow this little blob to the end of the world…”</p>
+          <cite>Fionaporrittfifo, App Store</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Made by ===== -->
+  <section>
+    <div class="inner">
+      <h2 class="section-title">Made by</h2>
+      <div class="team">
+        <div class="member"><div class="emoji">🕹️</div><strong>Harry Lynn-Evans</strong><span>Game design, programming &amp; UI</span></div>
+        <div class="member"><div class="emoji">🎨</div><strong>Somerset Prew</strong><span>Hand-crafted artwork</span></div>
+        <div class="member"><div class="emoji">🎧</div><strong>Celia Archer</strong><span>UK garage-inspired soundtrack</span></div>
+      </div>
     </div>
   </section>
 
