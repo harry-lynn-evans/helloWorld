@@ -116,7 +116,7 @@
       display: inline-block;
       text-decoration: none;
       margin-top: 20px;
-      background: #0071e3;
+      background: #8e3fd1;
       color: #fff;
       border: none;
       padding: 10px 22px;
@@ -128,7 +128,7 @@
     }
 
     .card button:hover,
-    .card a.button:hover { background: #0077ed; }
+    .card a.button:hover { background: #7d35c0; }
 
     /* GiftWrapp card: app icon on the app's teal colour */
     .card-art {
@@ -137,6 +137,17 @@
       place-items: center;
       background: linear-gradient(160deg, #5fd9c4 0%, #1dcfb4 100%);
     }
+
+    /* Best of card: emoji on a warm gradient */
+    .card-art.best-of {
+      background: linear-gradient(135deg, #ff9f0a 0%, #ff375f 55%, #bf5af2 100%);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .card-art.best-of .emojis { font-size: clamp(34px, 5vw, 52px); letter-spacing: 8px; }
+    .card-art.best-of .label { display: block; margin-top: 8px; font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.01em; }
 
     .card .card-art img {
       width: 30%;
@@ -171,37 +182,52 @@
 
       <!-- Project 1 -->
       <div class="card">
-        <a href="blobs-of-steel.html"><img src="images/project-1.png" alt="Blobs of Steel logo"></a>
+        <a href="Projects/blobs-of-steel.html"><img src="images/project-1.png" alt="Blobs of Steel logo"></a>
         <div class="card-body">
           <h2>Blobs of Steel</h2>
           <p>My 2-button platformer about switching to and from steel at the perfect moment.</p>
-          <a class="button" href="blobs-of-steel.html">Learn more</a>
+          <a class="button" href="Projects/blobs-of-steel.html">Learn more</a>
         </div>
       </div>
 
       <!-- Project 2 -->
       <div class="card">
-        <a class="card-art" href="giftwrapp.html">
+        <a class="card-art" href="Projects/giftwrapp.html">
           <img src="images/giftwrapp/icon-512.png" alt="GiftWrapp app icon">
         </a>
         <div class="card-body">
           <h2>GiftWrapp</h2>
-          <p>My gift tracking & reminder app </p>
-          <a class="button" href="giftwrapp.html">Learn more</a>
+          <p>Everything you need to find the right gift, for the right person, at the right time.</p>
+          <a class="button" href="Projects/giftwrapp.html">Learn more</a>
         </div>
       </div>
 
       <!-- Project 3 -->
       <div class="card">
-        <a href="rock-the-goat.html"><img src="images/rock-the-goat/all-goats.jpg" alt="Rock The Goat logo above Barry in all his costumes"></a>
+        <a href="Projects/rock-the-goat.html"><img src="images/rock-the-goat/all-goats.jpg" alt="Rock The Goat logo above Barry in all his costumes"></a>
         <div class="card-body">
           <h2>Rock the Goat</h2>
-          <p>My goat balancing game</p>
-          <a class="button" href="rock-the-goat.html">Learn more</a>
+          <p>My game where you balance Barry the Goat on a wobbly arc, for as long as possible</p>
+          <a class="button" href="Projects/rock-the-goat.html">Learn more</a>
         </div>
       </div>
 
       <!-- Project 4 -->
+      <div class="card">
+        <a class="card-art best-of" href="Projects/Best%20of/best-of.html">
+          <div>
+            <span class="emojis">🎬 📚 🍳 🎧</span>
+            <span class="label">Harry’s Annual Best Of</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <h2>Harry’s Annual Best Of</h2>
+          <p>My annual list of favourite films, books, recipes, podcasts and more.</p>
+          <a class="button" href="Projects/Best%20of/best-of.html">Learn more</a>
+        </div>
+      </div>
+
+      <!-- Old placeholder card -->
       <!-- <div class="card">
         <img src="images/project-4.svg" alt="Project Four">
         <div class="card-body">

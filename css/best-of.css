@@ -1,0 +1,176 @@
+/* Styles shared by the Best of page and its year pages */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #fbfbfd;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 96px 24px 120px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  background: linear-gradient(90deg, #ff9f0a, #ff375f, #bf5af2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeUp 1s ease-out both;
+}
+
+.subtitle {
+  max-width: 600px;
+  margin: 20px auto 0;
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.45;
+  color: #3a3a3c;
+  animation: fadeUp 1s ease-out 0.15s both;
+}
+
+/* ---------- List of years ---------- */
+.years {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  animation: fadeUp 1s ease-out 0.3s both;
+}
+
+.year {
+  display: block;
+  padding: 36px 24px 30px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+  color: #1d1d1f;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.year:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+}
+
+.year strong {
+  display: block;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.year span {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  color: #0071e3;
+}
+
+/* ---------- A single year's page ---------- */
+.back {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-size: 15px;
+  color: #0071e3;
+  text-decoration: none;
+}
+
+.back:hover { text-decoration: underline; }
+
+.placeholder {
+  margin: 64px auto 0;
+  max-width: 520px;
+  padding: 48px 32px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  font-size: 19px;
+  color: #6e6e73;
+  animation: fadeUp 1s ease-out 0.3s both;
+}
+
+.placeholder .emoji { display: block; font-size: 40px; margin-bottom: 12px; }
+
+/* Links to the next and previous years */
+.year-nav {
+  margin-top: 48px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.year-nav a {
+  color: #0071e3;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.year-nav a:hover { text-decoration: underline; }
+
+/* ---------- A year's list ---------- */
+.list {
+  max-width: 680px;
+  margin: 56px auto 0;
+  text-align: left;
+  animation: fadeUp 1s ease-out 0.3s both;
+}
+
+.list .intro,
+.list .outro {
+  font-size: 19px;
+  line-height: 1.5;
+  color: #3a3a3c;
+}
+
+.list .outro { margin-top: 48px; }
+
+.category { margin-top: 36px; }
+
+.category h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.category .emoji { margin-right: 10px; }
+
+.category ul {
+  margin-top: 10px;
+  padding-left: 0;
+  list-style: none;
+  border-top: 1px solid #e5e5ea;
+}
+
+.category li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e5ea;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #3a3a3c;
+}
+
+.category li a {
+  color: #0071e3;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.category li a:hover { text-decoration: underline; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
