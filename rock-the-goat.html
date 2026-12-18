@@ -13,8 +13,8 @@
   <style>
     /* Colours taken from the game's logo and hand-drawn worlds */
     :root {
-      --orange: #f7941d;
-      --orange-dark: #e07c00;
+      --orange: #ff8a16;     /* exactly the orange behind the goat line-up */
+      --orange-dark: #d96f00;
       --sky: #8fd3f4;
       --sky-light: #d4effb;
       --sea: #2a3f9b;
@@ -134,6 +134,13 @@
 
     /* ---------- Wardrobe & worlds ---------- */
     .wardrobe { background: var(--orange); color: #fff; }
+
+    /* The whole wardrobe, lined up. Its orange matches the section, so it blends in */
+    .lineup {
+      width: 100%;
+      max-width: 1100px;
+      margin: 36px auto 0;
+    }
 
     .chips {
       margin-top: 40px;
@@ -261,6 +268,7 @@
 <body>
   <nav class="site-nav">
     <a href="index.html">Home</a>
+    <a href="about.html">About</a>
     <a href="projects.html" class="current">Projects</a>
   </nav>
 
@@ -295,6 +303,8 @@
     <div class="inner">
       <h2>Goats love to dress up.</h2>
       <p class="section-sub">Collect coins to reveal Barry’s vast wardrobe of costumes, each with its own hand-drawn world.</p>
+
+      <img class="lineup" src="images/rock-the-goat/goat-lineup.jpg" alt="Barry in a line-up of costumes: astronaut, robot, scuba diver, dinosaur, zebra, soldier, skeleton and more">
 
       <div class="chips">
         <div class="chip"><span>🤿</span>Scubarry</div>
